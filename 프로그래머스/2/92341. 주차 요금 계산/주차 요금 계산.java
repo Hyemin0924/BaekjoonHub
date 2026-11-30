@@ -22,6 +22,7 @@ class Solution {
         }
         int[] answer = new int[total.size()];
         int index = 0;
+        
         for (int i : total.values()){
             if(i<=fees[0]){answer[index]=fees[1];}
             else if(((i-fees[0])%fees[2]==0)){
