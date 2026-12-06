@@ -1,0 +1,2 @@
+-- 코드를 작성해주세요
+SELECT i.ID, n.FISH_NAME, i.LENGTH from (Select f.id, m.fish_type, m.length from (Select FISH_TYPE, Max(length) as length from fish_info group by fish_type) m join FISH_info f on m.fish_type = f.fish_type and m.length= f.length) i join fish_NAME_INFO n on i.fish_type = n.fish_type order by i.id
