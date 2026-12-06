@@ -1,0 +1,2 @@
+-- 코드를 입력하세요
+SELECT NAME, count(*) as COUNT From ANIMAL_INS WHere NAME is not null Group by NAME Having count >1 order BY NAME;
