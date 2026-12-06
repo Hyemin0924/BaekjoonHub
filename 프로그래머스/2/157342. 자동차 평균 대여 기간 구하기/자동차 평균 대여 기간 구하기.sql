@@ -1,0 +1,2 @@
+-- 코드를 입력하세요
+SELECT CAR_ID, round(AVG(datediff(end_date,start_date)+1),1) as AVERAGE_DURATION From CAR_RENTAL_COMPANY_RENTAL_HISTORY Group by CAR_ID having average_duration >=7 order by AVERAGE_DURATION desc, CAR_ID desc;
