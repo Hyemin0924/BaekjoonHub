@@ -2,16 +2,16 @@ import java.util.*;
 class Solution {
     public String solution(int[] numbers) {
         StringBuilder answer = new StringBuilder();
-        String [] sort = new String[numbers.length];
-        for(int i = 0;i<numbers.length;i++){
-            sort[i]= "" + numbers[i];
+        String[] s = new String[numbers.length];
+        for(int i = 0; i<s.length;i++){
+            s[i]=""+numbers[i];
         }
-        Arrays.sort(sort,(a,b)-> (b+a).compareTo(a+b));
-        if (sort[0].equals("0")) {
+        Arrays.sort(s,(a,b)->((b+a).compareTo(a+b)));
+        if(s[0].charAt(0)=='0'){
             return "0";
         }
-        for(int i =0;i<sort.length;i++){
-            answer.append(sort[i]);
+        for(int i = 0;i<s.length;i++){
+            answer.append(s[i]);
         }
         return answer.toString();
     }
