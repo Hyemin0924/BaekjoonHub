@@ -1,57 +1,28 @@
 import java.util.*;
 class Solution {
     public int solution(int[][] maps) {
-        int answer = 1;
-        int[][] isvis = new int[maps.length][maps[0].length];
-        List<int[]> vis = new ArrayList<>();
-        int[] avis = {0,0};
-        isvis[0][0]=1;
-        vis.add(avis);
-        while(vis.size()>0){
-            answer = answer +1;
-            List<int[]> next = new ArrayList<>();
-            for(int i =0;i<vis.size();i++){
-                int[] a = vis.get(i);
-                if(a[0]!=0){
-                    if(maps[a[0]-1][a[1]]==1 && isvis[a[0]-1][a[1]] !=1){
-                        if((a[0]-1)==maps.length-1 && (a[1]==maps[0].length-1)){return answer;}
-                        int[] nvis = {a[0]-1,a[1]};
-                        next.add(nvis);
-                        isvis[a[0]-1][a[1]] =1;
-                    }
+        Queue<int[]> q = new ArrayDeque<>();
+        int[] dx = {1,-1,0,0};
+        int[] dy = {0,0,1,-1};
+        int[] s = {0,0};
+        q.offer(s);
+        int[][] dist = new int[maps.length][maps[0].length];
+        dist[0][0]=1;
+        while(q.size()>0){
+            int[] node = q.poll();
+            for(int i = 0; i<dx.length;i++){
+                int nx = node[0]+dx[i];
+                int ny = node[1]+dy[i];
+                if(nx>=0 && nx<maps.length && ny>=0 && ny<maps[0].length&& dist[nx][ny]==0 && maps[nx][ny]==1){
+                    dist[nx][ny]=dist[node[0]][node[1]]+1;
+                    int[] n = {nx,ny};
+                    q.offer(n);
                 }
-                if(a[0]!=maps.length-1){
-                    if(maps[a[0]+1][a[1]]==1 && isvis[a[0]+1][a[1]] !=1){
-                        if((a[0]+1)==maps.length-1 && (a[1]==maps[0].length-1)){return answer;}
-                        int[] nvis = {a[0]+1,a[1]};
-                        next.add(nvis);
-                        
-                        isvis[a[0]+1][a[1]] =1;
-                        
-                    }
-                }
-                if(a[1]!=0){
-                    if(maps[a[0]][a[1]-1]==1 && isvis[a[0]][a[1]-1] !=1){
-                        if((a[0])==maps.length-1 && (a[1]-1==maps[0].length-1)){return answer;}
-                        int[] nvis = {a[0],a[1]-1};
-                        next.add(nvis);
-                        
-                        isvis[a[0]][a[1]-1] =1;
-                    }
-                }
-                if(a[1]!=maps[0].length-1){
-                    if(maps[a[0]][a[1]+1]==1 && isvis[a[0]][a[1]+1] !=1){
-                        if((a[0])==maps.length-1 && (a[1]+1==maps[0].length-1)){return answer;}
-                        int[] nvis = {a[0],a[1]+1};
-                        next.add(nvis);
-                        
-                        isvis[a[0]][a[1]+1] =1;
-                    }
-                }
-                
             }
-            vis = next;
         }
-        return -1;
+        if(dist[maps.length-1][maps[0].length-1]==0){
+            return -1;
+        }
+        return dist[maps.length-1][maps[0].length-1];
     }
 }
